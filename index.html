@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Strict CSP: zero inline scripts/styles, zero external CDNs -->
+  <!-- TODO(security): On production hosting, also configure HTTP response headers:
+       X-Frame-Options: DENY, Content-Security-Policy: frame-ancestors 'self',
+       X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin,
+       Permissions-Policy: camera=(), microphone=(), geolocation=() -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="description" content="bloomie. health & wellness — a little space to bloom. Shop genuine daily nutrition, protein, immunity, antioxidant, and gut health essentials via WhatsApp.">
+  <title>bloomie. health &amp; wellness — a little space to bloom</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- 1. Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Current promotions">
+    <div class="container announcement-inner">
+      <div class="announcement-text">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+          <path d="M15 18H9"/>
+          <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+          <circle cx="17" cy="18" r="2"/>
+          <circle cx="7" cy="18" r="2"/>
+        </svg>
+        <span>Protein Pagi Set @ 5% Off + Free Shaker <span class="sep">|</span> 2nd Bottle 12% Off on ResV &amp; Vivix</span>
+        <a class="announcement-cta" data-wa-message="Hi bloomie.! I'd like to ask about this month's 5% Off Protein Pagi Set and 12% Off promos." href="#contact">
+          Order on WhatsApp
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="announcement-socials" aria-label="Social media">
+        <a href="https://facebook.com" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg class="icon icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+        </a>
+        <a href="https://instagram.com" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+        </a>
+        <a href="https://youtube.com" data-social="youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg class="icon icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="bloomie. health & wellness home">
+        <img class="brand-logo" src="assets/images/logo.png" alt="bloomie. health & wellness floral logo" width="54" height="54">
+        <span class="brand-wordmark">
+          <span class="brand-name">bloomie.</span>
+          <span class="brand-sub">health &amp; wellness</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a class="nav-link is-active" href="#home">HOME</a>
+        <a class="nav-link" href="#shop">SHOP</a>
+        <a class="nav-link" href="#promotions">PROMOTIONS</a>
+        <a class="nav-link" href="#about">ABOUT US</a>
+        <a class="nav-link" href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-label="Search products" aria-expanded="false" aria-controls="search-panel">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+
+        <a class="header-wa-btn" data-wa-message="Hi bloomie. health & wellness! I'd like to ask about your products." href="#contact" aria-label="Chat on WhatsApp">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.72-.17 1.4Z"/>
+          </svg>
+          <span class="header-wa-label">WhatsApp</span>
+        </a>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Collapsible Live Search Bar -->
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="container search-inner">
+        <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input class="search-input" id="search-input" type="search" placeholder="Search ESP, Vita-C, ResV, Vivix, Prebiotic, or bundle promos..." aria-label="Search products">
+        <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 4. Hero Section -->
+    <section class="hero" id="home" aria-label="Featured wellness campaign">
+      <div class="hero-petal hero-petal-left" aria-hidden="true"></div>
+      <div class="hero-petal hero-petal-right" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">GIFT HEALTH.</p>
+          <h1 class="hero-title">
+            Share<br>Wellness.
+            <svg class="hero-heart" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M24 39S5 27.2 5 14.5C5 8.7 9.6 4.5 14.8 4.5c3.4 0 6.5 1.8 8.2 4.6.5.8 1.5.8 2 0 1.7-2.8 4.8-4.6 8.2-4.6C38.4 4.5 43 8.7 43 14.5 43 27.2 24 39 24 39Z"/>
+            </svg>
+          </h1>
+          <p class="hero-lead">Support from within to feel your best &mdash; a little space to bloom &#9825;</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop">
+              SHOP NOW
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-outline-wa" data-wa-message="Hi bloomie. health & wellness! I'd like to ask about your best sellers and current promos." href="#contact">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.72-.17 1.4Z"/>
+              </svg>
+              WHATSAPP US
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-showcase" id="hero-showcase">
+          <div class="hero-frame">
+            <img class="hero-slide is-active" id="hero-slide-0" src="assets/images/banner-protein-pagi.jpg" alt="Protein Pagi Shake and C bundle with ESP Vanilla, ESP Strawberry, Sustained Release Vita-C Plus, and free 400ml shaker" width="1600" height="900">
+            <img class="hero-slide" id="hero-slide-1" src="assets/images/banner-share-wellness.jpg" alt="Gift Health Share Wellness campaign featuring ResV, Vivix, and Prebiotic plus Probiotic Raspberry Drink Premix at 12% off" width="1600" height="900">
+          </div>
+          <div class="hero-tabs" role="tablist" aria-label="Featured campaign slides">
+            <button class="hero-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="hero-slide-0" data-slide-index="0">
+              <span class="hero-tab-kicker">5% Off + Free Shaker</span>
+              <span class="hero-tab-label">Protein Pagi Set</span>
+            </button>
+            <button class="hero-tab" type="button" role="tab" aria-selected="false" aria-controls="hero-slide-1" data-slide-index="1">
+              <span class="hero-tab-kicker">Up to 12% Off</span>
+              <span class="hero-tab-label">Share Wellness</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Floating Category Icon Bar -->
+    <div class="container category-bar-wrap">
+      <div class="category-bar" id="category-bar" role="tablist" aria-label="Filter products by wellness goal"></div>
+    </div>
+
+    <!-- 6. Dual Promotion Banner Row -->
+    <section class="promotions-section" id="promotions" aria-label="This month's promotions">
+      <div class="container promo-grid">
+        <article class="promo-card promo-card-rose">
+          <svg class="promo-floral-accent" viewBox="0 0 180 220" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M128 215c-6-48-2-96 14-142"/>
+            <path d="M142 74c-18-6-26-26-18-46 14 8 24 22 18 46Z"/>
+            <path d="M142 74c18-8 24-28 14-48-13 10-21 26-14 48Z"/>
+            <path d="M135 84c-14 2-26-10-30-28 14 0 26 10 30 28Z"/>
+            <path d="M128 164c-24-12-40-34-44-62 20 8 36 28 44 62Z"/>
+            <path d="M126 184c20-16 32-40 34-66-16 14-28 38-34 66Z"/>
+          </svg>
+          <span class="promo-pill">THIS MONTH&rsquo;S PROMOTION</span>
+          <h2 class="promo-heading">Get Up to 12% Off</h2>
+          <p class="promo-sub">on Best Seller Products!</p>
+          <ul class="promo-list">
+            <li>Protein Pagi Set @ 5% Off + FREE 400ml Shaker</li>
+            <li>ResV &amp; Vivix: 2nd bottle at 12% Off</li>
+            <li>Prebiotic + Probiotic Raspberry: Buy 1 at 12% Off</li>
+          </ul>
+          <a class="btn btn-outline-light" data-wa-message="Hi bloomie.! I'd like to claim this month's promotion (5% Off Protein Pagi Set / 12% Off best sellers). Can you share the details?" href="#contact">
+            CLAIM VIA WHATSAPP
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="promo-card promo-card-photo">
+          <img class="promo-photo-img" id="promo-photo-img" src="assets/images/banner-share-wellness.jpg" alt="ResV, Vivix, and Prebiotic plus Probiotic Raspberry promo banner" width="1600" height="900">
+          <div class="promo-photo-scrim"></div>
+          <div class="promo-photo-content">
+            <p class="promo-photo-eyebrow">GIFT HEALTH &bull; SHARE WELLNESS</p>
+            <h2 class="promo-photo-heading">Live Well.<br>Feel Good.</h2>
+            <div class="promo-photo-actions">
+              <a class="btn btn-primary btn-sm" data-wa-message="Hi bloomie.! I'm interested in the ResV, Vivix & Prebiotic 12% Off promo." href="#contact">
+                ASK ON WHATSAPP &rarr;
+              </a>
+              <button class="promo-switch-btn" id="promo-switch-btn" type="button">View Morning Set</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Best Sellers & Product Catalog -->
+    <section class="catalog-section" id="shop" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-heading-row">
+          <span class="heading-rule" aria-hidden="true"></span>
+          <h2 class="section-heading" id="catalog-heading">BEST SELLERS</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+          <button class="view-all-btn" id="view-all-btn" type="button">
+            VIEW ALL
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+
+        <div class="catalog-meta">
+          <p class="catalog-status" id="catalog-status" aria-live="polite">Showing 7 wellness essentials</p>
+          <p class="catalog-note">Editable RM guide prices &middot; Final promo confirmed on WhatsApp</p>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. About & How to Order (Editorial Hairline Layout) -->
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-story">
+          <p class="section-eyebrow">ABOUT BLOOMIE</p>
+          <h2 class="about-title" id="about-heading">a little space to bloom &#9825;</h2>
+          <p class="about-text">
+            We curate genuine daily nutrition for busy mornings, stronger immunity, cellular vitality, and happy digestion. No complicated checkout &mdash; just warm, personal guidance straight on WhatsApp whenever you need it.
+          </p>
+          <div class="about-trust">
+            <span>100% Authentic &amp; Sealed</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Direct Fulfilment</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Fast Malaysia Shipping</span>
+          </div>
+        </div>
+
+        <div class="order-steps" aria-label="How to order in three steps">
+          <div class="order-step">
+            <span class="step-num">01</span>
+            <div>
+              <h3 class="step-title">Pick Your Essentials</h3>
+              <p class="step-desc">Explore protein, vitamin C, antioxidant, and gut health best sellers or bundle sets.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <span class="step-num">02</span>
+            <div>
+              <h3 class="step-title">Tap WhatsApp to Order</h3>
+              <p class="step-desc">Your chat opens pre-filled with the item and promo so ordering takes seconds.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <span class="step-num">03</span>
+            <div>
+              <h3 class="step-title">Confirm &amp; Receive</h3>
+              <p class="step-desc">Confirm latest promo price, pay securely via FPX or eWallet, and track delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Direct WhatsApp Consultation Banner -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <div>
+          <p class="section-eyebrow">NEED A RECOMMENDATION?</p>
+          <h2 class="contact-title" id="contact-heading">Chat with us on WhatsApp</h2>
+          <p class="contact-lead">
+            Not sure whether to start with ESP, Vita-C Plus, ResV, Vivix, or Prebiotic? Send us a quick message for friendly routine pairing and current gift-with-purchase promos.
+          </p>
+        </div>
+        <a class="btn btn-whatsapp btn-lg" data-wa-message="Hi bloomie. health & wellness! I'd love a recommendation for my daily wellness routine." href="#contact">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.72-.17 1.4Z"/>
+          </svg>
+          START WHATSAPP CHAT
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-lockup">
+            <img class="footer-logo" src="assets/images/logo.png" alt="bloomie. health & wellness" width="68" height="68">
+            <div>
+              <div class="brand-name footer-brand-name">bloomie.</div>
+              <div class="brand-sub">health &amp; wellness</div>
+            </div>
+          </div>
+          <p class="footer-tagline">a little space to bloom &#9825;</p>
+          <div class="footer-socials" aria-label="Follow bloomie.">
+            <a href="https://facebook.com" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+            </a>
+            <a href="https://instagram.com" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="https://youtube.com" data-social="youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></svg>
+            </a>
+            <a href="https://tiktok.com" data-social="tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.82-2.48V9.74a5.69 5.69 0 1 0 4.91 5.64V9.02a7.3 7.3 0 0 0 4.27 1.38V7.31a4.28 4.28 0 0 1-3.21-1.49Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">QUICK LINKS</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#promotions">Promotions</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">CUSTOMER CARE</h3>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" type="button" data-care-key="shipping">Shipping &amp; Delivery</button></li>
+            <li><button class="footer-link-btn" type="button" data-care-key="authenticity">Authenticity Guarantee</button></li>
+            <li><button class="footer-link-btn" type="button" data-care-key="howtoorder">How to Order</button></li>
+            <li><button class="footer-link-btn" type="button" data-care-key="faq">FAQ</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">NEWSLETTER</h3>
+          <p class="footer-newsletter-copy">Be the first to know about new wellness promos &#9825;</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input class="newsletter-input" id="newsletter-email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
+            <button class="newsletter-submit" type="submit" aria-label="Subscribe">&rarr;</button>
+          </form>
+          <p class="newsletter-status" id="newsletter-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 bloomie. health &amp; wellness. All Rights Reserved.</p>
+        <div class="payment-badges" aria-label="Accepted payment methods">
+          <span class="pay-badge">FPX</span>
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">Mastercard</span>
+          <span class="pay-badge">Touch &rsquo;n Go</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 11. Floating WhatsApp Button -->
+  <a class="wa-fab" data-wa-message="Hi bloomie. health & wellness! I'd like to ask about your products." href="#contact" aria-label="Contact bloomie. on WhatsApp">
+    <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.72-.17 1.4Z"/>
+    </svg>
+    <span class="wa-fab-text">Chat on WhatsApp</span>
+  </a>
+
+  <!-- 12. Native Dialog Modals -->
+  <dialog class="modal" id="product-modal" aria-labelledby="modal-product-title">
+    <div class="modal-shell">
+      <button class="modal-close" type="button" data-close-modal="product-modal" aria-label="Close product details">&times;</button>
+      <div class="modal-product-grid" id="modal-product-body"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-narrow" id="care-modal" aria-labelledby="modal-care-title">
+    <div class="modal-shell">
+      <button class="modal-close" type="button" data-close-modal="care-modal" aria-label="Close dialog">&times;</button>
+      <div class="modal-care-body" id="modal-care-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>
