@@ -1,24 +1,12 @@
 /**
  * bloomie. health & wellness — Storefront Configuration & Product Catalog
- * Edit `whatsappNumber` (Malaysian format, digits only, no `+` or spaces)
- * and update any RM prices below whenever promotions change.
  */
 
 const SITE_CONFIG = {
   brandName: "bloomie.",
   brandSubtitle: "health & wellness",
   tagline: "a little space to bloom ♡",
-  // Replace with your real WhatsApp business number (country code + digits only, e.g. "60123456789")
-  whatsappNumber: "60123456789",
-  defaultWhatsappGreeting:
-    "Hi bloomie. health & wellness! I'd love to ask about your wellness products and current promotions.",
-  social: {
-    // Replace with your real social media profile URLs
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    youtube: "https://youtube.com",
-    tiktok: "https://tiktok.com",
-  },
+  whatsappUrl: "https://wa.link/w9wt1h",
 };
 
 const CATEGORIES = [
@@ -30,12 +18,12 @@ const CATEGORIES = [
   { id: "bundles", label: "Bundles & Promos", icon: "gift" },
 ];
 
-// Prices are editable placeholders in Malaysian Ringgit (RM) — update before launch.
+// Prices in Malaysian ringgit (RM).
 const PRODUCTS = [
   {
     id: "protein-pagi-set",
     name: "Protein Pagi Set (Shake & C)",
-    subtitle: "Morning Routine Bundle · Free 400ml Shaker",
+    subtitle: "2× ESP + Vita-C Plus · Free 400ml Shaker",
     categories: ["bundles", "protein"],
     image: "assets/images/product-protein-pagi-set.jpg",
     price: 380.0,
@@ -54,8 +42,6 @@ const PRODUCTS = [
       "FREE 400ml Shaker (Green & Purple, GW0145) while stocks last",
     ],
     promoNote: "Protein Pagi Set @ 5% Off · T&C apply.",
-    whatsappMessage:
-      "Hi bloomie.! I'd like to order the Protein Pagi Set (Shake & C) @ 5% Off with the FREE 400ml Shaker. Could you confirm price and availability?",
   },
   {
     id: "esp-vanilla",
@@ -78,8 +64,6 @@ const PRODUCTS = [
       "Net weight 852g · 30 servings per canister",
     ],
     promoNote: "Available individually or in the Protein Pagi Set (5% Off).",
-    whatsappMessage:
-      "Hi bloomie.! I'm interested in ESP Mixed Soy Protein Isolate — Natural Vanilla (852g). Is it ready stock?",
   },
   {
     id: "esp-strawberry",
@@ -102,8 +86,6 @@ const PRODUCTS = [
       "Net weight 710g per canister",
     ],
     promoNote: "Pair with Vita-C Plus in the Protein Pagi Set to save 5%.",
-    whatsappMessage:
-      "Hi bloomie.! I'd like to order ESP Mixed Soy Protein Isolate — Natural Strawberry (710g). Could you share the latest price and postage?",
   },
   {
     id: "vita-c-plus",
@@ -126,8 +108,6 @@ const PRODUCTS = [
       "Supports immune defence, skin radiance, and recovery",
     ],
     promoNote: "Included in the Protein Pagi Set @ 5% Off.",
-    whatsappMessage:
-      "Hi bloomie.! I'd like to order Sustained Release Vita-C Plus (180 tablets). Please let me know how to proceed.",
   },
   {
     id: "resv-softgel",
@@ -150,8 +130,6 @@ const PRODUCTS = [
       "Travel-friendly dark protective bottle",
     ],
     promoNote: "Share Wellness Promo: 2nd bottle at 12% Off. T&C apply.",
-    whatsappMessage:
-      "Hi bloomie.! I'd like to claim the ResV Softgel promo (2nd bottle at 12% Off). Could you share the promo total?",
   },
   {
     id: "vivix-beverage",
@@ -174,15 +152,13 @@ const PRODUCTS = [
       "Ideal for gifting health to parents and loved ones",
     ],
     promoNote: "Share Wellness Promo: 2nd bottle at 12% Off. T&C apply.",
-    whatsappMessage:
-      "Hi bloomie.! I'm interested in the Vivix Botanical Beverage (2nd bottle at 12% Off). Please share details and delivery timeline.",
   },
   {
     id: "prebiotic-probiotic",
     name: "Prebiotic + Probiotic Raspberry",
     subtitle: "Drink Premix · 30 Sachets",
     categories: ["gut", "bundles"],
-    image: "assets/images/product-prebiotic.jpg",
+    image: "assets/images/product-prebiotic.png",
     price: 158.0,
     originalPrice: null,
     badge: "Buy 1 at 12% Off",
@@ -198,8 +174,6 @@ const PRODUCTS = [
       "No added artificial flavours, sweeteners, or preservatives",
     ],
     promoNote: "Share Wellness Promo: Buy 1 at 12% Off (Best Before: 30 Mar 2027). T&C apply.",
-    whatsappMessage:
-      "Hi bloomie.! I'd like to grab the Prebiotic + Probiotic Raspberry Drink Premix (Buy 1 at 12% Off). Please confirm availability!",
   },
 ];
 
@@ -223,7 +197,7 @@ const CARE_DOCS = {
     title: "How to Order via WhatsApp",
     paragraphs: [
       "1. Browse our wellness essentials or tap any category filter to find what suits your routine.",
-      "2. Tap \"Order via WhatsApp\" on any product card. Your chat opens with a pre-filled message including the product name and current promo.",
+      "2. Tap \"Order via WhatsApp\" on any product card. Send us the product name and quantity you want.",
       "3. Confirm stock, quantity, and your delivery address directly with us on WhatsApp, then complete payment via FPX, online transfer, Visa/Mastercard, or Touch 'n Go eWallet.",
     ],
   },
@@ -232,7 +206,7 @@ const CARE_DOCS = {
     paragraphs: [
       "Can I mix and match promos? Yes! Chat with us on WhatsApp and we will calculate the best bundle or 2nd-bottle 12% Off pricing for you.",
       "Do you offer product recommendations? Absolutely. Tell us your wellness goals (morning energy, immunity, gut comfort, or gifting) and we will suggest a simple routine.",
-      "Are prices on the website final? Listed RM prices are a handy guide; we always confirm the latest official promo price and free gifts before payment.",
+      "Are prices on the website final? We confirm your order total, discounts and any free gifts before payment.",
     ],
   },
 };

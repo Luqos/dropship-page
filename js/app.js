@@ -16,13 +16,6 @@
     promoView: "wellness",
   };
 
-  function buildWhatsAppUrl(message) {
-    const rawNumber = String((SITE_CONFIG && SITE_CONFIG.whatsappNumber) || "");
-    const digits = rawNumber.replace(/\D/g, "");
-    const text = encodeURIComponent(String(message || SITE_CONFIG.defaultWhatsappGreeting || ""));
-    return `https://wa.me/${digits}?text=${text}`;
-  }
-
   function formatRM(amount) {
     const value = Number(amount);
     if (!Number.isFinite(value)) return "RM0.00";
@@ -95,25 +88,6 @@
       ],
     };
     return createSvgIcon(map[name] || map.grid, "", true);
-  }
-
-  function bindStaticWhatsAppAndSocialLinks() {
-    document.querySelectorAll("[data-wa-message]").forEach((anchor) => {
-      const msg = anchor.getAttribute("data-wa-message");
-      anchor.setAttribute("href", buildWhatsAppUrl(msg));
-      anchor.setAttribute("target", "_blank");
-      anchor.setAttribute("rel", "noopener noreferrer");
-    });
-
-    if (SITE_CONFIG && SITE_CONFIG.social) {
-      document.querySelectorAll("[data-social]").forEach((anchor) => {
-        const key = anchor.getAttribute("data-social");
-        const url = SITE_CONFIG.social[key];
-        if (typeof url === "string" && /^https:\/\//.test(url)) {
-          anchor.setAttribute("href", url);
-        }
-      });
-    }
   }
 
   function renderCategories() {
@@ -279,7 +253,7 @@
 
     const waBtn = document.createElement("a");
     waBtn.className = "product-wa-btn";
-    waBtn.href = buildWhatsAppUrl(product.whatsappMessage);
+    waBtn.href = SITE_CONFIG.whatsappUrl;
     waBtn.target = "_blank";
     waBtn.rel = "noopener noreferrer";
     waBtn.setAttribute("aria-label", `Order ${product.name} via WhatsApp`);
@@ -328,9 +302,7 @@
 
       const askBtn = document.createElement("a");
       askBtn.className = "btn btn-whatsapp btn-sm";
-      askBtn.href = buildWhatsAppUrl(
-        `Hi bloomie.! I'm looking for "${state.query.trim()}" — is it available?`
-      );
+      askBtn.href = SITE_CONFIG.whatsappUrl;
       askBtn.target = "_blank";
       askBtn.rel = "noopener noreferrer";
       askBtn.textContent = "Ask on WhatsApp";
@@ -406,13 +378,13 @@
     if (product.promoNote) {
       const note = document.createElement("p");
       note.className = "modal-promo-note";
-      note.textContent = product.promoNote;
+      note.textContent = product.promoNote + " Offer ends 31 December 2026.";
       info.appendChild(note);
     }
 
     const waBtn = document.createElement("a");
     waBtn.className = "btn btn-whatsapp";
-    waBtn.href = buildWhatsAppUrl(product.whatsappMessage);
+    waBtn.href = SITE_CONFIG.whatsappUrl;
     waBtn.target = "_blank";
     waBtn.rel = "noopener noreferrer";
     waBtn.appendChild(createWhatsAppIcon("icon icon-sm"));
@@ -446,9 +418,7 @@
 
     const waBtn = document.createElement("a");
     waBtn.className = "btn btn-whatsapp btn-sm";
-    waBtn.href = buildWhatsAppUrl(
-      `Hi bloomie.! I have a question about ${doc.title}.`
-    );
+    waBtn.href = SITE_CONFIG.whatsappUrl;
     waBtn.target = "_blank";
     waBtn.rel = "noopener noreferrer";
     waBtn.appendChild(createWhatsAppIcon("icon icon-xs"));
@@ -648,7 +618,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    bindStaticWhatsAppAndSocialLinks();
     renderCategories();
     renderProducts();
     initModals();
