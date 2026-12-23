@@ -525,6 +525,7 @@ button {
 }
 
 .hero-showcase {
+  min-width: 0;
   background-color: var(--surface);
   border-radius: var(--radius-lg);
   padding: 0.65rem;
@@ -701,7 +702,7 @@ button {
   align-items: flex-start;
   justify-content: center;
   padding: 2.2rem 2.3rem;
-  background: linear-gradient(135deg, #E296A4 0%, #CC7385 100%);
+  background: linear-gradient(135deg, var(--wine-600), var(--wine-800));
   color: #FFFFFF;
 }
 
@@ -752,56 +753,22 @@ button {
 }
 
 .promo-card-photo {
-  background-color: #EFE8E4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+  background-color: var(--surface);
 }
 
 .promo-photo-img {
   width: 100%;
-  height: 100%;
-  min-height: 290px;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.5s ease;
-}
-
-.promo-card-photo:hover .promo-photo-img {
-  transform: scale(1.03);
-}
-
-.promo-photo-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(59, 32, 39, 0.72) 0%, rgba(59, 32, 39, 0.32) 56%, rgba(59, 32, 39, 0.08) 100%);
-}
-
-.promo-photo-content {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 2rem 2.1rem;
-  color: #FFFFFF;
-}
-
-.promo-photo-eyebrow {
-  margin: 0 0 0.4rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #FCE6EB;
-}
-
-.promo-photo-heading {
-  margin: 0 0 1rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3vw, 2.45rem);
-  font-weight: 700;
-  line-height: 1.08;
 }
 
 .promo-photo-actions {
   display: flex;
+  flex: 1;
+  padding: 1rem;
+  justify-content: center;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
@@ -810,17 +777,16 @@ button {
 .promo-switch-btn {
   padding: 0.58rem 1rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
+  border: 1px solid var(--wine-700);
+  background-color: var(--surface);
+  color: var(--wine-700);
   font-size: 0.76rem;
   font-weight: 600;
-  backdrop-filter: blur(4px);
   transition: background-color 0.2s ease;
 }
 
 .promo-switch-btn:hover {
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: var(--blush-200);
 }
 
 /* ============================================================================
@@ -899,6 +865,7 @@ button {
 }
 
 .product-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   background-color: var(--surface);
@@ -916,37 +883,52 @@ button {
 }
 
 .product-media {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: var(--blush-100);
-  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  row-gap: 0.65rem;
 }
 
 .product-img-btn {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border-radius: 12px;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: var(--blush-100);
 }
 
 .product-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
+  object-fit: contain;
 }
 
-.product-card:hover .product-img {
-  transform: scale(1.04);
+.product-media:is([data-product="esp-vanilla"], [data-product="esp-strawberry"],
+  [data-product="vita-c-plus"], [data-product="protein-pagi-set"], [data-product="vita-lize"]) .product-img {
+  object-fit: cover;
+}
+
+.product-media[data-product="protein-pagi-set"] .product-img {
+  object-position: top;
+}
+
+.product-media[data-product="esp-strawberry"] .product-img {
+  object-position: center 80%;
+}
+
+/* Keep the bottle in frame without the banner headline on the left. */
+.product-media[data-product="vita-lize"] .product-img {
+  object-position: right;
+  transform: scale(1.38);
+  transform-origin: right center;
 }
 
 .product-badge {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
+  text-align: center;
   padding: 0.26rem 0.65rem;
   border-radius: var(--radius-pill);
   font-size: 0.69rem;
@@ -966,9 +948,6 @@ button {
 }
 
 .product-quick-btn {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1019,6 +998,7 @@ button {
   display: flex;
   align-items: baseline;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: auto;
 }
@@ -1040,7 +1020,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.28rem;
-  margin: 0.35rem 0 0.85rem;
+  margin-top: 0.35rem;
   font-size: 0.82rem;
   color: var(--ink-600);
 }
@@ -1052,6 +1032,7 @@ button {
 }
 
 .product-wa-btn {
+  margin-top: 0.85rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1478,10 +1459,16 @@ button {
   align-items: start;
 }
 
+.modal-photo {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--wine-700);
+  cursor: zoom-in;
+}
+
 .modal-product-img {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  margin-bottom: 0.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-soft);
 }
@@ -1598,10 +1585,15 @@ button {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .modal-photo {
+    margin-top: 1.7rem;
+  }
 }
 
-@media (max-width: 760px) {
-  .announcement-socials {
+@media (max-width: 900px) {
+  .announcement-socials,
+  .announcement-text > .icon {
     display: none;
   }
 
@@ -1669,6 +1661,49 @@ button {
 }
 
 @media (max-width: 560px) {
+  .header-inner,
+  .header-actions {
+    gap: 0.25rem;
+  }
+
+  .hero-tab {
+    padding: 0.5rem;
+  }
+
+  .hero-tab-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-tab-label {
+    font-size: 0.86rem;
+  }
+
+  .product-media {
+    justify-content: center;
+  }
+
+  .product-quick-btn {
+    display: none;
+  }
+
+  .product-badge {
+    font-size: 0.62rem;
+    padding-inline: 0.45rem;
+  }
+
+  .product-body {
+    padding-inline: 0;
+  }
+
+  .product-title-btn {
+    overflow-wrap: anywhere;
+  }
+
+  .product-wa-btn .icon {
+    display: none;
+  }
+
   .brand-logo {
     width: 44px;
     height: 44px;
@@ -1729,5 +1764,20 @@ button {
 
   .wa-fab {
     padding: 0.88rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-inner .brand {
+    gap: 0.4rem;
+  }
+
+  .header-inner .brand-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-tab-label {
+    font-size: 0.8rem;
   }
 }

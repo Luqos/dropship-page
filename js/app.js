@@ -17,9 +17,7 @@
   };
 
   function formatRM(amount) {
-    const value = Number(amount);
-    if (!Number.isFinite(value)) return "RM0.00";
-    return `RM${value.toFixed(2)}`;
+    return Number.isFinite(amount) ? `RM${amount.toFixed(2)}` : "Ask for price";
   }
 
   function createSvgIcon(paths, className = "icon", strokeMode = true) {
@@ -144,6 +142,7 @@
         product.name,
         product.subtitle,
         product.badge,
+        product.promoNote,
         product.description,
         ...product.categories,
         ...product.highlights,
@@ -162,6 +161,7 @@
     // Media
     const media = document.createElement("div");
     media.className = "product-media";
+    media.dataset.product = product.id;
 
     const imgBtn = document.createElement("button");
     imgBtn.type = "button";
@@ -173,8 +173,6 @@
     img.className = "product-img";
     img.src = product.image;
     img.alt = product.name;
-    img.width = 640;
-    img.height = 640;
     img.loading = "lazy";
     imgBtn.appendChild(img);
     media.appendChild(imgBtn);
@@ -239,27 +237,30 @@
     }
     body.appendChild(priceRow);
 
-    const rating = document.createElement("div");
-    rating.className = "product-rating";
-    const star = document.createElement("span");
-    star.className = "product-rating-star";
-    star.textContent = "★";
-    star.setAttribute("aria-hidden", "true");
-    const ratingText = document.createElement("span");
-    ratingText.textContent = `${product.rating} (${product.reviews})`;
-    rating.appendChild(star);
-    rating.appendChild(ratingText);
-    body.appendChild(rating);
+    if (product.rating && product.reviews) {
+      const rating = document.createElement("div");
+      rating.className = "product-rating";
+      const star = document.createElement("span");
+      star.className = "product-rating-star";
+      star.textContent = "★";
+      star.setAttribute("aria-hidden", "true");
+      const ratingText = document.createElement("span");
+      ratingText.textContent = `${product.rating} (${product.reviews})`;
+      rating.append(star, ratingText);
+      body.appendChild(rating);
+    }
 
     const waBtn = document.createElement("a");
     waBtn.className = "product-wa-btn";
     waBtn.href = SITE_CONFIG.whatsappUrl;
     waBtn.target = "_blank";
     waBtn.rel = "noopener noreferrer";
-    waBtn.setAttribute("aria-label", `Order ${product.name} via WhatsApp`);
+    waBtn.setAttribute("aria-label", product.price === null
+      ? `Ask about ${product.name} via WhatsApp`
+      : `Order ${product.name} via WhatsApp`);
     waBtn.appendChild(createWhatsAppIcon("icon icon-xs"));
     const waLabel = document.createElement("span");
-    waLabel.textContent = "Order via WhatsApp";
+    waLabel.textContent = product.price === null ? "Ask via WhatsApp" : "Order via WhatsApp";
     waBtn.appendChild(waLabel);
     body.appendChild(waBtn);
 
@@ -324,8 +325,12 @@
     img.className = "modal-product-img";
     img.src = product.image;
     img.alt = product.name;
-    img.width = 640;
-    img.height = 640;
+    const fullPhoto = document.createElement("a");
+    fullPhoto.href = product.image;
+    fullPhoto.target = "_blank";
+    fullPhoto.rel = "noopener noreferrer";
+    fullPhoto.className = "modal-photo";
+    fullPhoto.append(img, "View full image ↗");
 
     const info = document.createElement("div");
 
@@ -378,7 +383,7 @@
     if (product.promoNote) {
       const note = document.createElement("p");
       note.className = "modal-promo-note";
-      note.textContent = product.promoNote + " Offer ends 31 December 2026.";
+      note.textContent = product.promoNote;
       info.appendChild(note);
     }
 
@@ -389,11 +394,11 @@
     waBtn.rel = "noopener noreferrer";
     waBtn.appendChild(createWhatsAppIcon("icon icon-sm"));
     const waText = document.createElement("span");
-    waText.textContent = "Order via WhatsApp";
+    waText.textContent = product.price === null ? "Ask via WhatsApp" : "Order via WhatsApp";
     waBtn.appendChild(waText);
     info.appendChild(waBtn);
 
-    body.replaceChildren(img, info);
+    body.replaceChildren(fullPhoto, info);
     dialog.showModal();
   }
 
@@ -467,6 +472,7 @@
       state.activeSlide = index % slides.length;
       slides.forEach((slide, i) => {
         slide.classList.toggle("is-active", i === state.activeSlide);
+        slide.setAttribute("aria-hidden", String(i !== state.activeSlide));
       });
       tabs.forEach((tab, i) => {
         const active = i === state.activeSlide;
@@ -506,6 +512,7 @@
       showcase.addEventListener("focusout", startTimer);
     }
 
+    setSlide(0);
     startTimer();
   }
 
